@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      href="resources/favicon.ico"
+      type="image/x-icon"
+      sizes="96x96"
+    />
+
+    <title>Simple FAQ | devChallenges.io</title>
+
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc;
+        color: #030616;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 60px 20px;
+      }
+
+      /* Header Section */
+      .header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .header h1 {
+        font-family: "Inter", sans-serif;
+        font-size: 36px;
+        font-weight: 600;
+        color: #030616;
+        margin-bottom: 16px;
+      }
+
+      .header p {
+        font-size: 16px;
+        font-weight: 400;
+        color: #030616;
+      }
+
+      /* FAQ Section */
+      .faq-section {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .faq-item {
+        background-color: #ffffff;
+        border-left: 4px solid #4e80ee;
+        padding: 32px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(3, 6, 22, 0.08);
+        transition: box-shadow 0.3s ease;
+      }
+
+      .faq-item:hover {
+        box-shadow: 0 4px 16px rgba(3, 6, 22, 0.12);
+      }
+
+      .faq-item h2 {
+        font-family: "Inter", sans-serif;
+        font-size: 24px;
+        font-weight: 600;
+        color: #030616;
+        margin-bottom: 16px;
+      }
+
+      .faq-item-intro {
+        font-size: 16px;
+        font-weight: 400;
+        color: #030616;
+        margin-bottom: 20px;
+      }
+
+      /* Steps List */
+      .steps-list {
+        list-style: none;
+        counter-reset: step-counter;
+        margin: 20px 0;
+      }
+
+      .steps-list li {
+        font-size: 16px;
+        font-weight: 400;
+        color: #030616;
+        margin-bottom: 12px;
+        padding-left: 32px;
+        position: relative;
+        counter-increment: step-counter;
+      }
+
+      .steps-list li::before {
+        content: counter(step-counter);
+        position: absolute;
+        left: 0;
+        width: 24px;
+        height: 24px;
+        background-color: #4e80ee;
+        color: #ffffff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      /* Bullet List */
+      .bullet-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+
+      .bullet-item {
+        margin-bottom: 24px;
+      }
+
+      .bullet-item h3 {
+        font-family: "Inter", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        color: #030616;
+        margin-bottom: 8px;
+      }
+
+      .bullet-item p {
+        font-size: 16px;
+        font-weight: 400;
+        color: #030616;
+        padding-left: 20px;
+        position: relative;
+      }
+
+      .bullet-item p::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #4e80ee;
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      /* Links */
+      a {
+        color: #4e80ee;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+
+      a:hover {
+        color: #030616;
+        text-decoration: underline;
+      }
+
+      a:focus {
+        outline: 2px solid #4e80ee;
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      .text-link {
+        display: inline;
+      }
+
+      /* Help text */
+      .help-text {
+        font-size: 16px;
+        font-weight: 400;
+        color: #030616;
+        margin-top: 20px;
+      }
+
+      /* Author Info */
+      .author-info {
+        font-size: 14px;
+        text-align: center;
+        margin-top: 80px;
+        color: #030616;
+        border-top: 1px solid #d2d5da;
+        padding-top: 40px;
+      }
+
+      .author-info a {
+        color: #4e80ee;
+        font-weight: 600;
+      }
+
+      .author-info a:hover {
+        color: #030616;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 640px) {
+        .container {
+          padding: 40px 16px;
+        }
+
+        .header h1 {
+          font-size: 28px;
+          margin-bottom: 12px;
+        }
+
+        .header {
+          margin-bottom: 40px;
+        }
+
+        .faq-item {
+          padding: 24px;
+        }
+
+        .faq-item h2 {
+          font-size: 20px;
+        }
+
+        .faq-section {
+          gap: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header Section -->
+      <div class="header">
+        <h1>Frequently Asked Questions</h1>
+        <p>Browse through the most frequently asked questions</p>
+      </div>
+
+      <!-- FAQ Items -->
+      <div class="faq-section">
+        <!-- FAQ Item 1 -->
+        <div class="faq-item">
+          <h2>How can I track my order?</h2>
+          <p class="faq-item-intro">
+            You can track your order using the following steps
+          </p>
+          <ol class="steps-list">
+            <li>
+              Go to the <a href="#" class="text-link">Order Tracking page</a>.
+            </li>
+            <li>Enter your order number and email address.</li>
+            <li>
+              Click on the Track Order button to view the current status of your
+              shipment.
+            </li>
+          </ol>
+          <p class="help-text">
+            If you encounter any issues, please visit our
+            <a href="#" class="text-link">Help Center</a>.
+          </p>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="faq-item">
+          <h2>What is your return policy?</h2>
+          <p class="faq-item-intro">Items must be in original condition</p>
+          <div class="bullet-list">
+            <div class="bullet-item">
+              <h3>Unworn, unused, and unwashed</h3>
+              <p>All items should be unworn, unused, and unwashed.</p>
+            </div>
+            <div class="bullet-item">
+              <h3>Include original packaging and tags</h3>
+              <p>
+                All items should be returned with their original packaging and
+                tags.
+              </p>
+            </div>
+            <div class="bullet-item">
+              <h3>Proof of purchase</h3>
+              <p>A receipt or proof of purchase is required.</p>
+            </div>
+          </div>
+          <p class="help-text">
+            For more detailed information, read our
+            <a href="#" class="text-link">full Return Policy</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author Info Footer -->
+    <div class="author-info">
+      Coded by <a href="#">Your Name Here</a> | Challenge by
+      <a href="https://www.devchallenges.io?ref=challenge" target="_blank"
+        >devChallenges.io</a
+      >.
+    </div>
+  </body>
+</html>
