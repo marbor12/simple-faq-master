@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Simple FAQ page with common questions and answers about order tracking and returns."
+    />
 
     <link
       rel="icon"
@@ -17,9 +21,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <style>
       * {
@@ -74,7 +91,7 @@
 
       .faq-item {
         background-color: #ffffff;
-        border-left: 4px solid #4e80ee;
+        border-left: 4px solid #0052cc;
         padding: 32px;
         border-radius: 8px;
         box-shadow: 0 2px 8px rgba(3, 6, 22, 0.08);
@@ -123,7 +140,7 @@
         left: 0;
         width: 24px;
         height: 24px;
-        background-color: #4e80ee;
+        background-color: #0052cc;
         color: #ffffff;
         border-radius: 50%;
         display: flex;
@@ -163,14 +180,14 @@
         content: "•";
         position: absolute;
         left: 0;
-        color: #4e80ee;
+        color: #0052cc;
         font-weight: bold;
         font-size: 18px;
       }
 
       /* Links */
       a {
-        color: #4e80ee;
+        color: #0052cc;
         text-decoration: none;
         font-weight: 600;
         transition: color 0.3s ease;
@@ -182,7 +199,7 @@
       }
 
       a:focus {
-        outline: 2px solid #4e80ee;
+        outline: 2px solid #0052cc;
         outline-offset: 2px;
         border-radius: 4px;
       }
@@ -210,7 +227,7 @@
       }
 
       .author-info a {
-        color: #4e80ee;
+        color: #0052cc;
         font-weight: 600;
       }
 
@@ -219,36 +236,181 @@
       }
 
       /* Responsive Design */
-      @media (max-width: 640px) {
+      /* Tablet devices */
+      @media (max-width: 768px) {
         .container {
-          padding: 40px 16px;
-        }
-
-        .header h1 {
-          font-size: 28px;
-          margin-bottom: 12px;
+          max-width: 100%;
+          padding: 50px 24px;
         }
 
         .header {
-          margin-bottom: 40px;
+          margin-bottom: 50px;
         }
 
-        .faq-item {
-          padding: 24px;
+        .header h1 {
+          font-size: 32px;
+          margin-bottom: 14px;
         }
 
-        .faq-item h2 {
-          font-size: 20px;
+        .header p {
+          font-size: 15px;
         }
 
         .faq-section {
-          gap: 24px;
+          gap: 32px;
+        }
+
+        .faq-item {
+          padding: 28px;
+        }
+
+        .faq-item h2 {
+          font-size: 22px;
+          margin-bottom: 14px;
+        }
+
+        .author-info {
+          margin-top: 60px;
+          padding-top: 30px;
+          font-size: 13px;
+        }
+      }
+
+      /* Mobile devices */
+      @media (max-width: 480px) {
+        .container {
+          padding: 36px 16px;
+        }
+
+        .header {
+          margin-bottom: 36px;
+        }
+
+        .header h1 {
+          font-size: 26px;
+          margin-bottom: 10px;
+        }
+
+        .header p {
+          font-size: 14px;
+        }
+
+        .faq-section {
+          gap: 20px;
+        }
+
+        .faq-item {
+          padding: 20px;
+          border-left-width: 3px;
+        }
+
+        .faq-item h2 {
+          font-size: 18px;
+          margin-bottom: 12px;
+        }
+
+        .faq-item-intro {
+          font-size: 15px;
+          margin-bottom: 16px;
+        }
+
+        .steps-list li,
+        .help-text {
+          font-size: 15px;
+        }
+
+        .bullet-item h3 {
+          font-size: 15px;
+        }
+
+        .bullet-item p {
+          font-size: 15px;
+        }
+
+        .steps-list li::before {
+          width: 22px;
+          height: 22px;
+          font-size: 11px;
+        }
+
+        .author-info {
+          margin-top: 40px;
+          padding-top: 24px;
+          font-size: 12px;
+        }
+      }
+
+      /* Large desktop screens */
+      @media (min-width: 1200px) {
+        .container {
+          max-width: 900px;
+          padding: 80px 40px;
+        }
+
+        .header {
+          margin-bottom: 80px;
+        }
+
+        .header h1 {
+          font-size: 40px;
+          margin-bottom: 20px;
+        }
+
+        .faq-section {
+          gap: 50px;
+        }
+
+        .faq-item {
+          padding: 40px;
+        }
+
+        .faq-item h2 {
+          font-size: 28px;
+        }
+      }
+
+      /* Extra small devices */
+      @media (max-width: 360px) {
+        .container {
+          padding: 28px 12px;
+        }
+
+        .header h1 {
+          font-size: 22px;
+          margin-bottom: 8px;
+        }
+
+        .header p {
+          font-size: 13px;
+        }
+
+        .faq-item {
+          padding: 16px;
+        }
+
+        .faq-item h2 {
+          font-size: 16px;
+        }
+
+        .steps-list li,
+        .help-text {
+          font-size: 14px;
+        }
+
+        .steps-list li {
+          padding-left: 28px;
+        }
+
+        .steps-list li::before {
+          width: 20px;
+          height: 20px;
+          font-size: 10px;
         }
       }
     </style>
   </head>
   <body>
-    <div class="container">
+    <main class="container">
       <!-- Header Section -->
       <div class="header">
         <h1>Frequently Asked Questions</h1>
@@ -306,7 +468,7 @@
           </p>
         </div>
       </div>
-    </div>
+    </main>
 
     <!-- Author Info Footer -->
     <div class="author-info">
